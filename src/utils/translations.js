@@ -12,7 +12,8 @@ export const translations = {
       title2: "Backend Developer (1 Year Exp)",
       desc: "Architecting high-performance backend systems with a focus on scalability, security, and clean architecture. Expert in Node.js, NestJS, and Database Design.",
       projectsBtn: "View Systems",
-      contactBtn: "Let's Talk"
+      contactBtn: "Let's Talk",
+      cvBtn: "Download CV"
     },
     about: {
       title: "Backend Engineering",
@@ -82,7 +83,8 @@ export const translations = {
       title2: "Backend Разработчик (1 год опыта)",
       desc: "Проектирую высокопроизводительные бэкенд системы с фокусом на масштабируемость, безопасность и чистую архитектуру. Эксперт в Node.js, NestJS и проектировании БД.",
       projectsBtn: "Смотреть Системы",
-      contactBtn: "Обсудить проект"
+      contactBtn: "Обсудить проект",
+      cvBtn: "Скачать CV"
     },
     about: {
       title: "Backend Инженерия",
@@ -152,7 +154,8 @@ export const translations = {
       title2: "Backend Dasturchi (1 yil tajriba)",
       desc: "Masshtablanuvchanlik, xavfsizlik va toza arxitekturaga yo'naltirilgan yuqori unumdor backend tizimlar yarataman. Node.js, NestJS va DB dizayni bo'yicha ekspert.",
       projectsBtn: "Tizimlarni Ko'rish",
-      contactBtn: "Bog'lanish"
+      contactBtn: "Bog'lanish",
+      cvBtn: "CV Yuklab Olish"
     },
     about: {
       title: "Backend Muhandisligi",

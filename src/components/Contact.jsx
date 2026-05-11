@@ -8,13 +8,43 @@ export default function Contact() {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  const handleSubmit = (e) => {
+  const [loading, setLoading] = useState(false);
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setIsSubmitted(true);
-    setTimeout(() => {
-      setIsSubmitted(false);
+    setLoading(true);
+
+    const token = import.meta.env.VITE_TELEGRAM_BOT_TOKEN;
+    const chat_id = import.meta.env.VITE_TELEGRAM_CHAT_ID;
+    
+    const message = `
+<b>🚀 Yangi Xabar!</b>
+
+<b>👤 Ism:</b> ${formData.name}
+<b>📧 Email:</b> ${formData.email}
+<b>💬 Xabar:</b>
+${formData.message}
+    `;
+
+    try {
+      await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chat_id: chat_id,
+          text: message,
+          parse_mode: "HTML",
+        }),
+      });
+      setIsSubmitted(true);
       setFormData({ name: "", email: "", message: "" });
-    }, 5000);
+    } catch (error) {
+      console.error("Telegram error:", error);
+      alert("Xabar yuborishda xatolik yuz berdi.");
+    } finally {
+      setLoading(false);
+      setTimeout(() => setIsSubmitted(false), 5000);
+    }
   };
 
   const socialLinks = [
@@ -47,13 +77,13 @@ export default function Contact() {
             </p>
 
             <div className="space-y-4">
-              <div className="flex items-center gap-4 text-textSecondary hover:text-white transition-all group p-4 rounded-2xl bg-surface border border-white/5 hover:border-primary/30">
-                <div className="w-12 h-12 rounded-xl bg-background border border-white/10 flex items-center justify-center group-hover:text-primary transition-colors">
+              <div className="flex items-center gap-3 text-textSecondary hover:text-white transition-all group p-3 rounded-xl bg-surface border border-black/5 dark:border-white/5 hover:border-primary/30">
+                <div className="w-10 h-10 rounded-lg bg-background border border-black/5 dark:border-white/10 flex items-center justify-center group-hover:text-primary transition-colors">
                   <Mail className="w-5 h-5" />
                 </div>
                 <div>
-                   <p className="text-xs font-bold text-primary uppercase tracking-tighter">Email</p>
-                   <span className="text-lg font-medium">s4410206@gmail.com</span>
+                    <p className="text-[10px] font-bold text-primary uppercase tracking-tighter">Email</p>
+                    <span className="text-base font-medium">s4410206@gmail.com</span>
                 </div>
               </div>
 
@@ -63,14 +93,14 @@ export default function Contact() {
                   href={link.href} 
                   target="_blank" 
                   rel="noreferrer"
-                  className="flex items-center gap-4 text-textSecondary hover:text-white transition-all group p-4 rounded-2xl bg-surface border border-white/5 hover:border-primary/30"
+                  className="flex items-center gap-3 text-textSecondary hover:text-white transition-all group p-3 rounded-xl bg-surface border border-black/5 dark:border-white/5 hover:border-primary/30"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-background border border-white/10 flex items-center justify-center group-hover:text-primary transition-colors">
+                  <div className="w-10 h-10 rounded-lg bg-background border border-black/5 dark:border-white/10 flex items-center justify-center group-hover:text-primary transition-colors">
                     {link.icon}
                   </div>
                   <div>
-                    <p className="text-xs font-bold text-primary uppercase tracking-tighter">{link.label}</p>
-                    <span className="text-lg font-medium">{link.value}</span>
+                    <p className="text-[10px] font-bold text-primary uppercase tracking-tighter">{link.label}</p>
+                    <span className="text-base font-medium">{link.value}</span>
                   </div>
                 </a>
               ))}
@@ -82,7 +112,7 @@ export default function Contact() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="bg-surface/50 border border-white/5 p-10 md:p-12 rounded-[2.5rem] backdrop-blur-md shadow-2xl relative"
+            className="bg-surface/50 border border-black/10 dark:border-white/5 p-10 md:p-12 rounded-[2.5rem] backdrop-blur-md shadow-2xl relative"
           >
             {isSubmitted ? (
                 <motion.div 
@@ -106,7 +136,7 @@ export default function Contact() {
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({...formData, name: e.target.value})}
-                    className="w-full bg-background border border-white/10 rounded-2xl px-6 py-4 text-textPrimary focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all font-medium placeholder:opacity-30"
+                    className="w-full bg-background border border-black/10 dark:border-white/10 rounded-2xl px-6 py-4 text-textPrimary focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all font-medium placeholder:opacity-30"
                     placeholder={t.contact.namePlace}
                   />
                 </div>
@@ -118,7 +148,7 @@ export default function Contact() {
                     required
                     value={formData.email}
                     onChange={(e) => setFormData({...formData, email: e.target.value})}
-                    className="w-full bg-background border border-white/10 rounded-2xl px-6 py-4 text-textPrimary focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all font-medium placeholder:opacity-30"
+                    className="w-full bg-background border border-black/10 dark:border-white/10 rounded-2xl px-6 py-4 text-textPrimary focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all font-medium placeholder:opacity-30"
                     placeholder={t.contact.emailPlace}
                   />
                 </div>
@@ -136,11 +166,12 @@ export default function Contact() {
                 </div>
                 <button
                   type="submit"
-                  className="w-full relative group items-center justify-center gap-3 bg-primary text-white font-black text-lg px-8 py-5 rounded-2xl hover:scale-[1.02] active:scale-[0.98] transition-all shadow-[0_20px_40px_-15px_rgba(59,130,246,0.4)] overflow-hidden"
+                  disabled={loading}
+                  className="w-full relative group items-center justify-center gap-2 bg-primary text-white font-bold text-base px-6 py-3.5 rounded-xl hover:scale-[1.01] active:scale-[0.99] transition-all shadow-[0_15px_30px_-10px_rgba(59,130,246,0.4)] overflow-hidden disabled:opacity-70 disabled:cursor-wait"
                 >
                   <span className="relative z-10 flex items-center justify-center gap-2">
-                    {t.contact.sendBtn}
-                    <Send className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                    {loading ? "Yuborilmoqda..." : t.contact.sendBtn}
+                    {!loading && <Send className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />}
                   </span>
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-500" />
                 </button>

@@ -12,7 +12,7 @@ export default function About() {
   ];
 
   return (
-    <section id="about" className="py-20 md:py-32 relative bg-background border-y border-white/5 overflow-hidden">
+    <section id="about" className="py-20 md:py-32 relative bg-background border-y border-black/5 dark:border-white/5 overflow-hidden">
       <div className="absolute top-0 right-0 w-[300px] md:w-[500px] h-[300px] md:h-[500px] bg-primary/5 rounded-full blur-[80px] md:blur-[120px] pointer-events-none translate-x-1/2 -translate-y-1/2" />
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -63,7 +63,7 @@ export default function About() {
               className="mt-12 md:mt-16 flex flex-col sm:flex-row gap-4 md:gap-6"
             >
               {stats.map((stat, i) => (
-                <div key={i} className="flex-1 p-5 md:p-6 rounded-2xl md:rounded-3xl bg-surface/50 border border-white/5 hover:border-primary/20 transition-all group">
+                <div key={i} className="flex-1 p-5 md:p-6 rounded-2xl md:rounded-3xl bg-surface/50 border border-black/5 dark:border-white/5 hover:border-primary/20 transition-all group shadow-sm">
                    <div className="text-primary mb-3 md:mb-4 group-hover:scale-110 transition-transform">{stat.icon}</div>
                    <div className="text-xl md:text-2xl font-black text-textPrimary mb-1">{stat.value}</div>
                    <div className="text-[10px] md:text-sm text-textSecondary font-bold uppercase tracking-widest">{stat.label}</div>
@@ -87,9 +87,9 @@ export default function About() {
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.1 }}
                 whileHover={{ y: -5 }}
-                className="p-6 md:p-8 rounded-[2rem] md:rounded-[3rem] bg-surface/50 border border-white/5 backdrop-blur-md shadow-2xl relative group overflow-hidden"
+                className="p-6 md:p-8 rounded-[2rem] md:rounded-[3rem] bg-surface/50 border border-black/5 dark:border-white/5 backdrop-blur-md shadow-xl md:shadow-2xl relative group overflow-hidden"
               >
-                <div className={`w-12 h-12 md:w-14 md:h-14 rounded-xl md:rounded-2xl bg-background border border-white/5 flex items-center justify-center mb-6 md:mb-10 ${card.color} group-hover:scale-110 transition-transform`}>
+                <div className={`w-12 h-12 md:w-14 md:h-14 rounded-xl md:rounded-2xl bg-background border border-black/5 dark:border-white/5 flex items-center justify-center mb-6 md:mb-10 ${card.color} group-hover:scale-110 transition-transform`}>
                   {card.icon}
                 </div>
                 <h3 className="text-base md:text-lg font-black mb-2 md:mb-4 text-textPrimary tracking-tight">{card.title}</h3>

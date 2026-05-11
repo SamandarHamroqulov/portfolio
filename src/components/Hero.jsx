@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { ArrowRight, Database, Shield, Zap, Sparkles, Terminal as TerminalIcon, Cpu, Globe, Server } from "lucide-react";
+import { ArrowRight, Database, Shield, Zap, Sparkles, Terminal as TerminalIcon, Cpu, Globe, Server, FileDown, MousePointer2, Code2, Box } from "lucide-react";
 import { useAppContext } from "../context/AppContext";
 
 const FULL_LOGS = [
@@ -141,7 +141,7 @@ export default function Hero() {
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 md:gap-3 px-3 md:px-4 py-1.5 md:py-2 rounded-full bg-white/5 border border-white/10 text-primary text-[10px] md:text-sm font-bold mb-6 md:mb-10 backdrop-blur-md"
+              className="inline-flex items-center gap-2 md:gap-3 px-3 md:px-4 py-1.5 md:py-2 rounded-full bg-primary/5 border border-primary/20 text-primary text-[10px] md:text-sm font-bold mb-6 md:mb-10 backdrop-blur-md"
             >
               <Sparkles className="w-3.5 h-3.5 md:w-4 md:h-4" />
               <span className="uppercase tracking-[0.2em]">{t.hero.ready}</span>
@@ -176,17 +176,25 @@ export default function Hero() {
             >
               <a
                 href="#projects"
-                className="group relative inline-flex items-center justify-center gap-3 md:gap-4 px-8 md:px-10 py-4 md:py-5 rounded-2xl md:rounded-2.5xl bg-primary text-white font-black text-base md:text-lg transition-all hover:scale-105 active:scale-95 shadow-[0_20px_50px_-20px_rgba(59,130,246,0.5)]"
+                className="group relative inline-flex items-center justify-center gap-2 px-5 md:px-6 py-2.5 md:py-3 rounded-xl bg-primary text-white font-bold text-xs md:text-sm transition-all hover:scale-105 active:scale-95 shadow-[0_10px_30px_-10px_rgba(59,130,246,0.5)]"
               >
                 <span className="relative z-10">{t.hero.projectsBtn}</span>
                 <ArrowRight className="w-5 h-5 relative z-10 group-hover:translate-x-2 transition-transform" />
               </a>
               <a
                 href="#contact"
-                className="inline-flex items-center justify-center gap-3 md:gap-4 px-8 md:px-10 py-4 md:py-5 rounded-2xl md:rounded-2.5xl bg-surface/50 border border-white/10 text-textPrimary font-bold text-base md:text-lg hover:bg-white/10 transition-all backdrop-blur-md hover:scale-105"
+                className="inline-flex items-center justify-center gap-2 px-5 md:px-6 py-2.5 md:py-3 rounded-xl bg-surface/50 border border-black/5 dark:border-white/10 text-textPrimary font-bold text-xs md:text-sm hover:bg-black/5 dark:hover:bg-white/10 transition-all backdrop-blur-md hover:scale-105"
               >
                 <Zap className="w-5 h-5 text-primary" />
                 {t.hero.contactBtn}
+              </a>
+              <a
+                href="/Samandar_Resume.docx"
+                download
+                className="inline-flex items-center justify-center gap-2 px-5 md:px-6 py-2.5 md:py-3 rounded-xl bg-primary/10 border border-primary/20 text-primary font-bold text-xs md:text-sm hover:bg-primary/20 transition-all backdrop-blur-md hover:scale-105"
+              >
+                <FileDown className="w-5 h-5" />
+                {t.hero.cvBtn}
               </a>
             </motion.div>
           </div>
@@ -211,7 +219,7 @@ export default function Hero() {
               <motion.div 
                  animate={{ y: [0, -10, 0] }} 
                  transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
-                 className="hidden md:flex absolute -top-6 -right-6 p-4 rounded-2xl bg-surface/80 border border-white/10 shadow-2xl backdrop-blur-xl z-20"
+                 className="hidden md:flex absolute -top-6 -right-6 p-4 rounded-2xl bg-surface/80 border border-black/5 dark:border-white/10 shadow-2xl backdrop-blur-xl z-20"
               >
                 <Server className="w-8 h-8 text-primary" />
               </motion.div>
@@ -219,14 +227,47 @@ export default function Hero() {
               <motion.div 
                  animate={{ y: [0, 10, 0] }} 
                  transition={{ repeat: Infinity, duration: 5, ease: "easeInOut", delay: 1 }}
-                 className="hidden md:flex absolute -bottom-6 -left-6 p-4 rounded-2xl bg-surface/80 border border-white/10 shadow-2xl backdrop-blur-xl z-20"
+                 className="hidden md:flex absolute -bottom-6 -left-6 p-4 rounded-2xl bg-surface/80 border border-black/5 dark:border-white/10 shadow-2xl backdrop-blur-xl z-20"
               >
                 <Shield className="w-8 h-8 text-emerald-400" />
+              </motion.div>
+
+              <motion.div 
+                 animate={{ y: [0, 15, 0], x: [0, 5, 0] }} 
+                 transition={{ repeat: Infinity, duration: 6, ease: "easeInOut", delay: 0.5 }}
+                 className="hidden md:flex absolute top-1/2 -left-12 p-3 rounded-xl bg-surface/60 border border-black/5 dark:border-white/5 shadow-xl backdrop-blur-lg z-10"
+              >
+                <Code2 className="w-6 h-6 text-accent" />
+              </motion.div>
+
+              <motion.div 
+                 animate={{ y: [0, -15, 0], x: [0, -5, 0] }} 
+                 transition={{ repeat: Infinity, duration: 7, ease: "easeInOut", delay: 1.5 }}
+                 className="hidden md:flex absolute bottom-1/4 -right-8 p-3 rounded-xl bg-surface/60 border border-black/5 dark:border-white/5 shadow-xl backdrop-blur-lg z-10"
+              >
+                <Box className="w-6 h-6 text-primary/60" />
               </motion.div>
             </motion.div>
           </motion.div>
 
         </div>
+
+        {/* Scroll Indicator */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.5, duration: 1 }}
+          className="absolute bottom-6 md:bottom-10 left-1/2 -translate-x-1/2 hidden lg:flex flex-col items-center gap-3"
+        >
+          <span className="text-[10px] font-black uppercase tracking-[0.3em] text-textSecondary opacity-40">Keep Scrolling</span>
+          <div className="w-6 h-10 rounded-full border-2 border-textSecondary/20 flex justify-center p-1.5">
+            <motion.div 
+               animate={{ y: [0, 12, 0] }}
+               transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+               className="w-1.5 h-1.5 rounded-full bg-primary" 
+            />
+          </div>
+        </motion.div>
       </div>
     </section>
   );

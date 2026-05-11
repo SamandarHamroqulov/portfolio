@@ -20,7 +20,7 @@ function SkillCard({ category, idx, t }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ delay: idx * 0.1 }}
-      className="group relative p-1 rounded-2xl md:rounded-3xl bg-surface/30 border border-white/5 transition-all duration-500 hover:border-primary/40"
+      className="group relative p-1 rounded-2xl md:rounded-3xl bg-surface/50 border border-black/5 dark:border-white/5 transition-all duration-500 hover:border-primary/40"
     >
       {/* Spotlight Effect */}
       <motion.div
@@ -33,9 +33,9 @@ function SkillCard({ category, idx, t }) {
         }}
       />
 
-      <div className="relative h-full bg-background/50 backdrop-blur-xl p-8 md:p-10 rounded-[1rem] md:rounded-[1.4rem] overflow-hidden">
+      <div className="relative h-full bg-background/50 backdrop-blur-xl p-8 md:p-10 rounded-[1rem] md:rounded-[1.4rem] overflow-hidden border border-black/5 dark:border-white/5">
         <div className="flex items-center gap-4 mb-6 md:mb-10">
-          <div className="p-3 md:p-4 rounded-xl md:rounded-2xl bg-surface border border-white/10 text-primary shadow-lg group-hover:scale-110 transition-transform duration-500">
+          <div className="p-3 md:p-4 rounded-xl md:rounded-2xl bg-surface border border-black/5 dark:border-white/10 text-primary shadow-lg group-hover:scale-110 transition-transform duration-500">
             {category.icon}
           </div>
           <h3 className="text-xl md:text-2xl font-black text-textPrimary tracking-tight">{category.title}</h3>
@@ -45,7 +45,7 @@ function SkillCard({ category, idx, t }) {
           {category.items.map((item, i) => (
             <div 
               key={i} 
-              className="px-4 md:px-5 py-2 md:py-3 rounded-xl md:rounded-2xl bg-surface border border-white/5 text-textSecondary text-xs md:text-sm font-bold tracking-wide group-hover:text-textPrimary group-hover:border-primary/20 transition-all duration-300"
+              className="px-4 md:px-5 py-2 md:py-3 rounded-xl md:rounded-2xl bg-surface border border-black/5 dark:border-white/5 text-textSecondary text-xs md:text-sm font-bold tracking-wide group-hover:text-textPrimary group-hover:border-primary/20 transition-all duration-300"
             >
               {item}
             </div>
