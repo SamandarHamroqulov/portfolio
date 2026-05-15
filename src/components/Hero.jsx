@@ -189,8 +189,9 @@ export default function Hero() {
                 {t.hero.contactBtn}
               </a>
               <a
-                href="/Samandar_Resume.docx"
-                download
+                href="https://docs.google.com/document/d/1ayQMHPyIUq7alueABARUefvABX1r0D8A/export?format=docx"
+                target="_blank"
+                rel="noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-5 md:px-6 py-2.5 md:py-3 rounded-xl bg-primary/10 border border-primary/20 text-primary font-bold text-xs md:text-sm hover:bg-primary/20 transition-all backdrop-blur-md hover:scale-105"
               >
                 <FileDown className="w-5 h-5" />
@@ -252,22 +253,7 @@ export default function Hero() {
 
         </div>
 
-        {/* Scroll Indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.5, duration: 1 }}
-          className="absolute bottom-6 md:bottom-10 left-1/2 -translate-x-1/2 hidden lg:flex flex-col items-center gap-3"
-        >
-          <span className="text-[10px] font-black uppercase tracking-[0.3em] text-textSecondary opacity-40">Keep Scrolling</span>
-          <div className="w-6 h-10 rounded-full border-2 border-textSecondary/20 flex justify-center p-1.5">
-            <motion.div 
-               animate={{ y: [0, 12, 0] }}
-               transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-               className="w-1.5 h-1.5 rounded-full bg-primary" 
-            />
-          </div>
-        </motion.div>
+
       </div>
     </section>
   );
